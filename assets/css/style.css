@@ -536,3 +536,8 @@ a.rec{color:inherit;text-decoration:none}
 .rec .go{margin-left:auto;opacity:.45;transition:opacity .2s,transform .2s}.rec .go .ico{width:16px;height:16px}
 .rec:hover .go{opacity:1;transform:translate(2px,-2px)}
 .rec:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* v12c: row-major order so the first cards are truly on top */
+.recs{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.rec{margin:0}
+@media(max-width:1000px){.recs{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.recs{grid-template-columns:1fr}}
+.rec{justify-content:space-between}
