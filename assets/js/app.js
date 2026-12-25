@@ -252,6 +252,19 @@
   });
   window.UI && UI.reveal(edu.children, 70);
 
+  // ---- recommendations ----
+  const rg = $('recs-grid');
+  D.recs.forEach((x) => {
+    const c = el('a', 'rec'), hue = Array.from(x.name).reduce((s, ch) => s + ch.charCodeAt(0), 0) * 7 % 360;
+    c.href = 'https://www.linkedin.com/in/tanushree--sharma/details/recommendations/'; c.target = '_blank'; c.rel = 'noopener'; c.setAttribute('aria-label', 'Recommendation from ' + x.name + ', opens on LinkedIn');
+    c.style.setProperty('--h', hue);
+    const q = el('blockquote'); q.appendChild(ic('quote')); q.appendChild(el('p', '', x.text)); c.appendChild(q);
+    const f = el('div', 'cap'), av = el('span', 'av', x.name.split(' ').map((w) => w[0]).slice(0, 2).join('')); av.setAttribute('aria-hidden', 'true');
+    const who = el('span', 'who'); who.appendChild(el('b', '', x.name)); if (x.rel) who.appendChild(el('span', '', x.rel)); f.appendChild(av); f.appendChild(who);
+    const go = el('span', 'go'); go.appendChild(ic('arrow-up-right')); f.appendChild(go); c.appendChild(f); rg.appendChild(c);
+  });
+  window.UI && UI.reveal(rg.children, 60);
+
   // ---- projects reel ----
   const STACK_ICON = { Gemini: ['googlegemini', '#8E75B2'], 'Vertex AI': ['googlecloud', '#4285F4'], FastAPI: ['fastapi', '#009688'], 'Cloud Run': ['googlecloud', '#4285F4'], Firestore: ['firebase', '#FFCA28'], Firebase: ['firebase', '#FFCA28'], Elasticsearch: ['elasticsearch', '#00BFB3'], React: ['react', '#61DAFB'], 'Next.js': ['nextdotjs', '#ffffff'], TypeScript: ['typescript', '#3178C6'], Python: ['python', '#3776AB'], Django: ['django', '#44B78B'], SwiftUI: ['swift', '#F05138'], 'Gemini · Vertex AI': null };
   const reel = $('reel');

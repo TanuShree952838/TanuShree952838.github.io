@@ -22,6 +22,16 @@ window.DATA = {
     { org: "GeeksforGeeks", tech: [["Technical writing","pen"],["Python","python"]], role: "Technical Content Writer (freelance, earlier an intern)", period: "Feb 2021 – Apr 2022", points: [
       "Wrote 70+ technical articles and improved 20+ more; some reached over 1M views and top Google rankings."] }
   ],
+  recs: [
+    {"name": "Tania Chauhan", "rel": "", "text": "She consistently demonstrated strong technical depth, ownership, and clarity in building production-grade voice AI systems. … She also optimized ElevenLabs voice configurations and engineered Devanagari-based pronunciation flows, significantly improving Hindi voice accuracy. … Any engineering team would be fortunate to have her."},
+    {"name": "Rohit Kashyap", "rel": "", "text": "What stood out to me was her strong problem-solving ability at the intersection of AI, front-end experience, and user adoption. … Her ability to bridge technical possibilities with user needs made her a fantastic cross-functional collaborator, and I'd highly recommend her to any team building thoughtful AI-powered products."},
+    {"name": "Manish Gautam", "rel": "", "text": "She has an excellent ability to analyze requirements and deliver well-structured, efficient solutions. Her problem-solving skills, attention to detail, and focus on quality make her stand out. … She is a reliable team player with a positive attitude and a strong sense of ownership."},
+    {"name": "Himani Tyagi", "rel": "", "text": "She consistently takes ownership of her work and handles challenges with clarity and confidence. What truly stands out is her proactive attitude and willingness to go the extra mile to get things done."},
+    {"name": "Raghav Jain", "rel": "Managed me directly", "text": "Tanushree is an extremely hard working person, who diligently takes ownership and collaborates well within the team. She has a good working understanding of python and how different microservices interact with each other."},
+    {"name": "Kartik Nighania", "rel": "Managed me directly", "text": "It was fun working with Tanushree at that time and mentoring her for our Python backends. She was keen in learning and adapting to new technologies."},
+    {"name": "Nikita Owalekar", "rel": "", "text": "She consistently delivered APIs on time and was very supportive during the integration process. … Tanushree is a reliable backend developer and a great teammate and person to work with."},
+    {"name": "Manan Hakani", "rel": "", "text": "I highly recommend Tanushree Sharma for her exceptional technical abilities. She's quick to integrate scalable solutions, always delivering high-performance systems. … She's a problem-solver who consistently strives for excellence."}
+  ],
   education: [
     { org: "Jaypee University", role: "Bachelor of Technology, Computer Engineering", period: "2018 – 2022" },
     { org: "BK SR SEC SCHOOL", role: "10th & 12th, Science stream", period: "Apr 2015 – May 2018" }
