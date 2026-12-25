@@ -242,6 +242,7 @@
   window.UI && UI.reveal(tl.children, 70);
 
   // ---- projects reel ----
+  const STACK_ICON = { Gemini: ['googlegemini', '#8E75B2'], 'Vertex AI': ['googlecloud', '#4285F4'], FastAPI: ['fastapi', '#009688'], 'Cloud Run': ['googlecloud', '#4285F4'], Firestore: ['firebase', '#FFCA28'], Firebase: ['firebase', '#FFCA28'], Elasticsearch: ['elasticsearch', '#00BFB3'], React: ['react', '#61DAFB'], 'Next.js': ['nextdotjs', '#ffffff'], TypeScript: ['typescript', '#3178C6'], Python: ['python', '#3776AB'], Django: ['django', '#44B78B'], SwiftUI: ['swift', '#F05138'], 'Gemini · Vertex AI': null };
   const reel = $('reel');
   D.projects.forEach((p) => {
     const c = el('article', 'card'), pic = el('div', 'pic');
@@ -251,7 +252,14 @@
     if (p.metric) { const m = el('span', 'metric'); m.appendChild(ic(p.img ? 'check-circle' : 'zap')); m.appendChild(document.createTextNode(p.metric)); pic.appendChild(m); }
     const body = el('div', 'body'), meta = el('div', 'meta'); meta.appendChild(el('span', 'num', p.n));
     const tag = el('span', 'pill cat'); tag.appendChild(ic(p.icon || 'code')); tag.appendChild(document.createTextNode(p.tag)); meta.appendChild(tag);
-    body.appendChild(meta); body.appendChild(el('h3', '', p.title)); body.appendChild(el('p', '', p.desc)); body.appendChild(el('div', 'st', p.stack));
+    body.appendChild(meta); body.appendChild(el('h3', '', p.title)); body.appendChild(el('p', '', p.desc));
+    if (p.ai) {
+      const box = el('div', 'aibox'), hd = el('div', 'aibox-h'); hd.appendChild(ic(p.aiTitle === 'AI at work' ? 'bot' : 'list')); hd.appendChild(document.createTextNode(p.aiTitle || 'AI at work')); box.appendChild(hd);
+      const ul = el('ul'); p.ai.forEach(([icn, txt], k) => { const li = el('li'); li.style.setProperty('--k', k); const ib = el('span', 'aib'); ib.appendChild(ic(icn)); li.appendChild(ib); li.appendChild(el('span', '', txt)); ul.appendChild(li); }); box.appendChild(ul); body.appendChild(box);
+    }
+    const chips = el('div', 'schips2');
+    p.stack.split(' · ').forEach((nm) => { const f = STACK_ICON[nm]; const c = el('span', 'sc'); if (f) { c.style.setProperty('--c', f[1]); c.appendChild(brand(f[0], f[1])); } else c.appendChild(el('i', 'dot2')); c.appendChild(document.createTextNode(nm)); chips.appendChild(c); });
+    body.appendChild(chips);
     const links = el('div', 'links');
     function lk(label, url, icon) { const h = safeUrl(url); if (!h) return; const a = el('a', 'ibtn'); a.href = h; a.rel = 'noopener'; a.appendChild(ic(icon)); a.appendChild(document.createTextNode(label)); a.appendChild(ic('arrow-up-right', 'nudge')); links.appendChild(a); }
     if (p.href) lk('Code', p.href, 'github');
