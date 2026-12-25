@@ -104,7 +104,7 @@
   // ---- progress bar + side dot navigation with scroll percentage ----
   function dotsNav() {
     var bar = document.getElementById('progress'), nav = document.getElementById('dots'), pct = document.getElementById('pct');
-    var ids = ['top', 'about', 'experience', 'work', 'stack', 'contact'], names = ['Home', 'About', 'Experience', 'Work', 'Stack', 'Contact'], els = [];
+    var ids = ['top', 'about', 'experience', 'education', 'work', 'stack', 'contact'], names = ['Home', 'About', 'Experience', 'Education', 'Work', 'Stack', 'Contact'], els = [];
     ids.forEach(function (id, i) {
       var a = document.createElement('a'); a.href = id === 'top' ? '#main' : '#' + id; a.setAttribute('aria-label', names[i]); a.title = names[i];
       nav.insertBefore(a, pct); els.push(a);

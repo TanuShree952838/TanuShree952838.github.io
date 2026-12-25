@@ -241,6 +241,17 @@
   });
   window.UI && UI.reveal(tl.children, 70);
 
+  // ---- education ----
+  const edu = $('edu');
+  D.education.forEach((x) => {
+    const li = el('li'), top = el('div', 'tl-top');
+    const dt = el('span', 'pill date'); dt.appendChild(ic('calendar')); dt.appendChild(document.createTextNode(x.period)); top.appendChild(dt); li.appendChild(top);
+    li.appendChild(el('h3', '', x.org));
+    const r = el('div', 'r'); r.appendChild(ic('graduation')); r.appendChild(document.createTextNode(x.role)); li.appendChild(r);
+    edu.appendChild(li);
+  });
+  window.UI && UI.reveal(edu.children, 70);
+
   // ---- projects reel ----
   const STACK_ICON = { Gemini: ['googlegemini', '#8E75B2'], 'Vertex AI': ['googlecloud', '#4285F4'], FastAPI: ['fastapi', '#009688'], 'Cloud Run': ['googlecloud', '#4285F4'], Firestore: ['firebase', '#FFCA28'], Firebase: ['firebase', '#FFCA28'], Elasticsearch: ['elasticsearch', '#00BFB3'], React: ['react', '#61DAFB'], 'Next.js': ['nextdotjs', '#ffffff'], TypeScript: ['typescript', '#3178C6'], Python: ['python', '#3776AB'], Django: ['django', '#44B78B'], SwiftUI: ['swift', '#F05138'], 'Gemini · Vertex AI': null };
   const reel = $('reel');

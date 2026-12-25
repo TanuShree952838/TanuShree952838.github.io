@@ -22,6 +22,10 @@ window.DATA = {
     { org: "GeeksforGeeks", tech: [["Technical writing","pen"],["Python","python"]], role: "Technical Content Writer (freelance, earlier an intern)", period: "Feb 2021 – Apr 2022", points: [
       "Wrote 70+ technical articles and improved 20+ more; some reached over 1M views and top Google rankings."] }
   ],
+  education: [
+    { org: "Jaypee University", role: "Bachelor of Technology, Computer Engineering", period: "2018 – 2022" },
+    { org: "BK SR SEC SCHOOL", role: "10th & 12th, Science stream", period: "Apr 2015 – May 2018" }
+  ],
   sim: [
     { t: "Input", d: "A request arrives from a user or another system. Nothing is trusted yet: size, type and encoding are checked first." },
     { t: "Sanitise", d: "Text is cleaned and fenced as data, so it can't pose as an instruction to the model." },
