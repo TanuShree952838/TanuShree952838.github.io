@@ -1,10 +1,26 @@
 /* Content for the page. Edit text here; no HTML needed. */
 window.DATA = {
   experience: [
-    { org: "UnleashX", role: "Voice AI agents", period: "", body: "Built multilingual conversational voice agents: speech, language models and tool calls working together in real conversations." },
-    { org: "SabPaisa", role: "Fintech and payment integrations", period: "", body: "Worked on payment integrations and backend microservices where correctness and security come first." },
-    { org: "FRSLabs", role: "Full-stack web apps and verification pipelines", period: "", body: "Built web applications and verification pipelines across Python/FastAPI back ends and React/Next.js front ends." },
-    { org: "Freelance", role: "AI contributor", period: "", body: "LLM and model-training work: rubric writing, AI evaluation and technical writing." }
+    { org: "SabPaisa", tech: [["Microservices","server"],["REST APIs","link"],["AI pipelines","cpu"],["Security · VAPT","shield"]], role: "Full Stack AI Engineer", period: "Apr 2026 – Present · Delhi, hybrid", points: [
+      "Architected backend microservices and database schemas for recurring-payment and UPI Autopay integrations.",
+      "Added applied AI pipelines to automate payment workflows and operational exception handling.",
+      "Led a legacy architecture revamp through REST API refactoring, cutting technical debt and improving transaction throughput.",
+      "Resolved critical VAPT findings and enforced banking compliance standards for a secure, highly available platform."] },
+    { org: "UnleashX", tech: [["FastAPI","fastapi"],["Docker","docker"],["ElevenLabs","elevenlabs"],["WebSockets","zap"],["Telephony","headset"]], role: "Founding AI Engineer", period: "Jul 2025 – Mar 2026 · Gurugram", points: [
+      "Prompted and fine-tuned AI agents to act as virtual employees on production voice calls, with natural human-like replies.",
+      "Tuned ElevenLabs voices for stability, similarity and speed; added Devanagari conversion to improve Hindi pronunciation.",
+      "Built FastAPI microservices (HTTP and WebSocket gateways) in Docker, plus telephony: incoming calls, dialing, transfers and call termination."] },
+    { org: "FRSLabs", tech: [["FastAPI","fastapi"],["MySQL","mysql"],["Redis","redis"],["Docker","docker"],["JWT","lock"]], role: "Full Stack Developer", period: "May 2023 – Jul 2025 · Remote", points: [
+      "Led end-to-end development of backend systems and front-end components, from design and architecture to release.",
+      "Cut API response times from 30–40 s to under 6 s with async Redis queue optimisations.",
+      "Built with FastAPI, MySQL and SQLAlchemy, JWT authentication and Docker; adopted Ruff and reduced errors by about 70%."] },
+    { org: "Pibit.ai", tech: [["AWS","amazonwebservices"],["REST APIs","link"],["HITL","user"]], role: "Software Engineer", period: "Nov 2022 – Apr 2023 · Remote", points: [
+      "Built REST APIs for policy-data extraction and human-in-the-loop servers.",
+      "Deployed services on AWS: Lambda, S3, RDS, API Gateway and DynamoDB."] },
+    { org: "Careers360", tech: [["Django","django"],["Elasticsearch","elasticsearch"],["MySQL","mysql"]], role: "Software Developer", period: "Aug 2022 – Oct 2022 · Gurugram", points: [
+      "Built web apps and REST APIs with Django REST Framework; scaled search with Elasticsearch and managed MySQL."] },
+    { org: "GeeksforGeeks", tech: [["Technical writing","pen"],["Python","python"]], role: "Technical Content Writer (freelance, earlier an intern)", period: "Feb 2021 – Apr 2022", points: [
+      "Wrote 70+ technical articles and improved 20+ more; some reached over 1M views and top Google rankings."] }
   ],
   sim: [
     { t: "Input", d: "A request arrives from a user or another system. Nothing is trusted yet: size, type and encoding are checked first." },
@@ -14,31 +30,55 @@ window.DATA = {
     { t: "Approve", d: "Anything irreversible or external, like sending an email or opening a ticket, waits for a human to approve it.", gate: true }
   ],
   projects: [
-    { n: "01", tag: "Education · Gemini", title: "Steplio", img: "assets/img/steplio-02-teach-first-story.jpg",
+    { n: "01", tag: "Education · Gemini", title: "Steplio", icon: "cap", accent: "#34d399", metric: "269 tests", img: "assets/img/steplio-02-teach-first-story.jpg",
       desc: "Free-first visual learning that teaches first, then checks. Story and diagram steps, scenario choices, specific feedback and three hint levels, with Indian English and Hindi voices.",
       stack: "Gemini · Vertex AI · FastAPI · Cloud Run · Firestore", href: "https://github.com/TanuShree952838/steplio", extra: [["Demo video", "https://www.youtube.com/watch?v=grYHX3bBPEc"], ["Live", "https://steplio-945919980205.asia-south1.run.app"]] },
-    { n: "02", tag: "Agents · Maps", title: "RAAHI", mono: "R",
+    { n: "02", tag: "Agents · Maps", title: "RAAHI", icon: "pin", accent: "#60a5fa", metric: "Grounded plans", mono: "R",
       desc: "An agentic, grounded Delhi commute planner that retrieves real data before it plans.",
       stack: "Elasticsearch · Gemini", href: "https://github.com/TanuShree952838/raahi" },
-    { n: "03", tag: "Consumer AI", title: "CookFlow", mono: "C",
+    { n: "03", tag: "Consumer AI", title: "CookFlow", icon: "utensils", accent: "#fb923c", metric: "Verified totals", mono: "C",
       desc: "Turns what is in your kitchen, your budget and your time into a timed cooking plan. The backend recomputes every cost, so you see verified totals.",
       stack: "Gemini · FastAPI · Prompt design", href: "https://github.com/TanuShree952838/CookFlow" },
-    { n: "04", tag: "Consumer AI", title: "LocaleLore", mono: "L",
+    { n: "04", tag: "Consumer AI", title: "LocaleLore", icon: "compass", accent: "#f472b6", metric: "Budget-checked", mono: "L",
       desc: "A travel planner with local-guide personas: day-by-day itinerary, food spots, an animated walking route, and costs checked against your budget.",
       stack: "Next.js · Prompt engineering", href: "https://github.com/TanuShree952838/LocaleLore" },
-    { n: "05", tag: "Agents · Workflow", title: "Support Agent", mono: "S",
+    { n: "05", tag: "Agents · Workflow", title: "Support Agent", icon: "headset", accent: "#a78bfa", metric: "Human approval", mono: "S",
       desc: "Gmail to grounded reply, a real Jira ticket and a sent update, all behind one human approval.",
       stack: "LLM agents · Jira · Gmail", href: "https://github.com/TanuShree952838/support-agent" },
-    { n: "06", tag: "Mobile · Finance", title: "Personal Finance AI Assistant", mono: "F",
+    { n: "06", tag: "Mobile · Finance", title: "Personal Finance AI Assistant", icon: "phone", accent: "#fbbf24", metric: "SwiftUI + FastAPI", mono: "F",
       desc: "SwiftUI app with a FastAPI back end: verified sign-in, portfolio and debts APIs, Gemini advice, AI news briefings and push notifications on Cloud Run.",
       stack: "SwiftUI · FastAPI · Firebase · Gemini · Cloud Run" }
   ],
   stack: [
-    ["Languages", ["Python", "TypeScript", "JavaScript", "SQL", "Swift"]],
-    ["AI and agents", ["LLM workflows", "Gemini · Vertex AI", "Claude", "RAG", "MCP tools", "Voice AI", "Evals · Langfuse"]],
-    ["Web and APIs", ["FastAPI", "Django", "React", "Next.js", "SwiftUI", "REST"]],
-    ["Data", ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firestore"]],
-    ["Cloud and workflow", ["Google Cloud Run", "GCP", "AWS", "Docker", "Git", "CI/CD"]]
+    // [name, brand svg in assets/img/brands (or null), fallback icon, category, brand colour, where I use it]
+    ["Python", "python", "code", "Backend", "#3776AB", "Steplio, FRSLabs and most of my back ends"],
+    ["FastAPI", "fastapi", "zap", "Backend", "#009688", "Steplio, UnleashX gateways, FRSLabs APIs"],
+    ["Django", "django", "server", "Backend", "#44B78B", "Careers360 web apps and REST APIs"],
+    ["REST", null, "link", "Backend", "#7c9cff", "Every service I build"],
+    ["LLM workflows", null, "cpu", "AI & LLMs", "#a78bfa", "Steplio, CookFlow, Support Agent"],
+    ["Gemini · Vertex AI", "googlegemini", "sparkles", "AI & LLMs", "#8E75B2", "Steplio lessons and answer judging"],
+    ["Claude", "claude", "bot", "AI & LLMs", "#D97757", "AI-assisted development and review"],
+    ["RAG", null, "search", "AI & LLMs", "#34d399", "RAAHI grounding; the Lab retrieval demo"],
+    ["MCP tools", null, "plug", "AI & LLMs", "#60a5fa", "Tool registries for agents"],
+    ["Voice AI", "elevenlabs", "mic", "AI & LLMs", "#f472b6", "UnleashX voice agents, ElevenLabs voices"],
+    ["Evals · Langfuse", null, "activity", "AI & LLMs", "#fbbf24", "LLM evaluation and tracing"],
+    ["TypeScript", "typescript", "code", "Frontend", "#3178C6", "Typed front ends"],
+    ["JavaScript", "javascript", "code", "Frontend", "#F7DF1E", "Steplio's no-build front end, this site"],
+    ["React", "react", "atom", "Frontend", "#61DAFB", "Web apps at FRSLabs"],
+    ["Next.js", "nextdotjs", "grid", "Frontend", "#ffffff", "LocaleLore"],
+    ["SwiftUI", "swift", "phone", "Frontend", "#F05138", "Personal Finance AI Assistant (iOS)"],
+    ["SQL", null, "database", "Data & Cloud", "#60a5fa", "Schemas and queries across projects"],
+    ["PostgreSQL", "postgresql", "database", "Data & Cloud", "#4169E1", "pgadmin-lite"],
+    ["MySQL", "mysql", "database", "Data & Cloud", "#4479A1", "FRSLabs and Careers360"],
+    ["MongoDB", "mongodb", "database", "Data & Cloud", "#47A248", "Document data modelling"],
+    ["Redis", "redis", "database", "Data & Cloud", "#FF4438", "Async queues that cut API latency at FRSLabs"],
+    ["Firestore", "firebase", "database", "Data & Cloud", "#FFCA28", "Steplio shared state, finance app"],
+    ["Google Cloud Run", "googlecloud", "cloud", "Data & Cloud", "#4285F4", "Steplio and the finance app back end"],
+    ["GCP", "googlecloud", "cloud", "Data & Cloud", "#4285F4", "Cloud Build, Artifact Registry, IAM"],
+    ["AWS", "amazonwebservices", "cloud", "Data & Cloud", "#FF9900", "Pibit.ai: Lambda, S3, RDS, API Gateway"],
+    ["Docker", "docker", "layers", "Data & Cloud", "#2496ED", "UnleashX and FRSLabs environments"],
+    ["Git", "git", "branch", "Data & Cloud", "#F05032", "Every project"],
+    ["CI/CD", null, "rotate", "Data & Cloud", "#34d399", "Cloud Build deploys for Steplio"]
   ],
   notes: [
     { src: "Approach", text: "Keep AI answers accurate by validating output against a schema, recomputing numbers in code, retrying a malformed reply once, and falling back to a safe default." },

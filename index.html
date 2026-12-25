@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,29 +18,30 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Back to top">TS<span>.</span></a>
   <nav aria-label="Primary">
-    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+    <a href="#about"><i data-i="user"></i>About</a><a href="#experience"><i data-i="briefcase"></i>Experience</a><a href="#work"><i data-i="grid"></i>Work</a><a href="#lab"><i data-i="flask"></i>Lab</a><a href="#stack"><i data-i="layers"></i>Stack</a><a href="#contact"><i data-i="mail"></i>Contact</a>
   </nav>
   <div class="nav-actions">
-    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme"><span aria-hidden="true">◐</span></button>
-    <a class="btn small" href="#contact">Let's talk</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme"><span id="theme-ico" aria-hidden="true"></span></button>
+    <a class="btn small" href="#contact"><i data-i="message"></i>Let's talk</a>
   </div>
 </header>
 
 <main id="main">
 <section class="hero">
+  <div class="ambient" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
   <div class="hero-copy">
-    <p class="badge"><i></i> Open to opportunities</p>
+    <p class="badge"><i class="pulse"></i> Open to opportunities</p>
     <h1>Tanushree Sharma<b>.</b></h1>
     <p class="role">Specialist AI Engineer · Full-Stack · LLMs, Voice AI, RAG &amp; MCP</p>
     <p class="lead">I design, build and ship production AI systems: conversational voice agents, RAG pipelines, tool registries and the Python/FastAPI backends behind them, with a React or Next.js front end when the product needs one.</p>
     <div class="cta">
-      <a class="btn" href="#about">Get to know me</a>
-      <a class="btn ghost" id="resume-link" href="#" hidden>Résumé (PDF)</a>
+      <a class="btn" href="#about">Get to know me<i data-i="arrow-right"></i></a>
+      <a class="btn ghost" id="resume-link" href="#" hidden><i data-i="download"></i>Résumé (PDF)</a>
     </div>
     <ul class="social" aria-label="Profiles">
-      <li><a href="https://github.com/TanuShree952838" rel="me noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener">LinkedIn</a></li>
-      <li><span>Gurgaon, India</span></li>
+      <li><a href="https://github.com/TanuShree952838" rel="me noopener"><i data-i="github"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener"><i data-i="linkedin"></i>LinkedIn</a></li>
+      <li><span><i data-i="pin"></i>Gurgaon, India</span></li>
     </ul>
   </div>
   <div class="hero-viz" aria-label="Interactive layer diagram">
@@ -49,49 +50,49 @@
       <div class="layer l2" data-name="AI"></div>
       <div class="layer l1" data-name="Backend"></div>
     </div>
-    <div class="legend" role="group" aria-label="Layers">
-      <button type="button" data-name="Product"><i class="d3"></i>Product</button>
-      <button type="button" data-name="AI"><i class="d2"></i>AI</button>
-      <button type="button" data-name="Backend"><i class="d1"></i>Backend</button>
+    <div class="legend slider" role="group" aria-label="Layers">
+      <button type="button" data-name="Product"><i data-i="monitor"></i>Product</button>
+      <button type="button" data-name="AI"><i data-i="cpu"></i>AI</button>
+      <button type="button" data-name="Backend"><i data-i="server"></i>Backend</button>
     </div>
     <p class="hint"><b id="angle">035°</b> · Drag to rotate · Select a layer</p>
     <p class="layer-note" id="layer-note" aria-live="polite">Select a layer to see what I build there.</p>
   </div>
-  <p class="scroll-cue" aria-hidden="true">Scroll to explore ↓</p>
+  <p class="scroll-cue" aria-hidden="true">Scroll to explore<i data-i="arrow-down"></i></p>
 </section>
 
 <section id="about" class="sec">
-  <h2 class="sec-h"><small>01 / About me</small>Builder of AI that has to work in production<b>.</b></h2>
+  <h2 class="sec-h"><small><i data-i="user"></i>01 / About me</small>Builder of AI that has to work in production<b>.</b></h2>
   <div class="two">
     <div class="prose">
       <p>I'm an AI and full-stack engineer with 4+ years of experience shipping LLM workflows, multilingual voice agents and RAG pipelines, plus the backends, payments and web apps around them.</p>
       <p>My habit is simple: let the model be creative and let the code be the fact-checker. Inputs are sanitised before they reach the model, outputs are validated, and numbers are recomputed by the backend. You can try that idea in the <a href="#lab">Lab</a>.</p>
       <p>Beyond product work I contribute freelance on LLM training data, rubric writing, AI evaluation and technical writing.</p>
-      <p><button class="link" type="button" data-open-chat>Ask my portfolio a question →</button></p>
+      <p><button class="link" type="button" data-open-chat><i data-i="terminal"></i>Ask my portfolio a question<i data-i="arrow-right"></i></button></p>
     </div>
     <div class="flip" id="flip">
       <button class="flip-in" type="button" aria-pressed="false" aria-label="Flip card">
-        <span class="face front"><small>My focus ↻</small><strong>Three things I care about</strong></span>
-        <span class="face back"><small>My focus ↻</small>
-          <ol><li><b>Trustworthy outputs.</b> Validate, verify, fall back.</li><li><b>Voice and language.</b> Indian English and Hindi first.</li><li><b>Cost-aware design.</b> Caps, caching, scale to zero.</li></ol>
+        <span class="face front"><small><i data-i="rotate"></i>My focus</small><strong>Three things I care about</strong></span>
+        <span class="face back"><small><i data-i="rotate"></i>My focus</small>
+          <ol class="pillars"><li><i data-i="shield"></i><span><b>Trustworthy outputs.</b> Validate, verify, fall back.</span></li><li><i data-i="mic"></i><span><b>Voice and language.</b> Indian English and Hindi first.</span></li><li><i data-i="wallet"></i><span><b>Cost-aware design.</b> Caps, caching, scale to zero.</span></li></ol>
         </span>
       </button>
     </div>
   </div>
   <ul class="stats">
-    <li><strong>4+</strong><span>years shipping AI &amp; full-stack</span></li>
-    <li><strong>269</strong><span>automated tests on Steplio</span></li>
-    <li><strong>6</strong><span>featured projects below</span></li>
-    <li><strong>2</strong><span>languages in my voice agents: English, Hindi</span></li>
+    <li><i data-i="briefcase"></i><strong data-count="4" data-suffix="+">4+</strong><span>years shipping AI &amp; full-stack</span></li>
+    <li><i data-i="check-circle"></i><strong data-count="269">269</strong><span>automated tests on Steplio</span></li>
+    <li><i data-i="grid"></i><strong data-count="6">6</strong><span>featured projects below</span></li>
+    <li><i data-i="globe"></i><strong data-count="2">2</strong><span>languages in my voice agents: English, Hindi</span></li>
   </ul>
 </section>
 
 <section id="experience" class="sec">
-  <h2 class="sec-h"><small>02 / Experience</small>Where I've worked<b>.</b></h2>
+  <h2 class="sec-h"><small><i data-i="briefcase"></i>02 / Experience</small>Where I've worked<b>.</b></h2>
   <ol class="timeline" id="timeline"></ol>
   <div class="sim" id="sim">
     <div class="sim-head">
-      <div><small>Interactive</small><h3>How I design human-in-the-loop AI</h3></div>
+      <div><small><i data-i="activity"></i>Interactive</small><h3>How I design human-in-the-loop AI</h3></div>
       <button class="btn ghost small" type="button" id="sim-toggle" aria-expanded="true">Collapse</button>
     </div>
     <div class="sim-body" id="sim-body">
@@ -103,22 +104,22 @@
 </section>
 
 <section id="work" class="sec">
-  <h2 class="sec-h"><small>03 / Projects</small>Selected work<b>.</b> <a class="more" href="https://github.com/TanuShree952838?tab=repositories">All repositories →</a></h2>
+  <h2 class="sec-h"><small><i data-i="grid"></i>03 / Projects</small>Selected work<b>.</b> <a class="more" href="https://github.com/TanuShree952838?tab=repositories">All repositories<i data-i="arrow-up-right"></i></a></h2>
   <div class="reel-wrap">
-    <button class="reel-btn" type="button" id="reel-prev" aria-label="Previous projects">←</button>
+    <button class="reel-btn" type="button" id="reel-prev" aria-label="Previous projects"><i data-i="arrow-right" data-c="flipx"></i></button>
     <div class="reel" id="reel" tabindex="0" aria-label="Projects, scroll horizontally"></div>
-    <button class="reel-btn" type="button" id="reel-next" aria-label="Next projects">→</button>
+    <button class="reel-btn" type="button" id="reel-next" aria-label="Next projects"><i data-i="arrow-right"></i></button>
   </div>
 </section>
 
 <section id="lab" class="sec">
-  <h2 class="sec-h"><small>04 / The lab</small>Small demos of how I think<b>.</b></h2>
+  <h2 class="sec-h"><small><i data-i="flask"></i>04 / The lab</small>Small demos of how I think<b>.</b></h2>
   <p class="sub">Everything here runs in your browser. No AI model, no network calls: these are simplified versions of patterns from my projects.</p>
-  <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" aria-selected="true" aria-controls="p-verify" id="t-verify"><i>01</i> Verify</button>
-    <button role="tab" aria-selected="false" aria-controls="p-teach" id="t-teach" tabindex="-1"><i>02</i> Teach first</button>
-    <button role="tab" aria-selected="false" aria-controls="p-guard" id="t-guard" tabindex="-1"><i>03</i> Input guard</button>
-    <button role="tab" aria-selected="false" aria-controls="p-retrieve" id="t-retrieve" tabindex="-1"><i>04</i> Retrieval</button>
+  <div class="tabs slider" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" aria-controls="p-verify" id="t-verify"><i data-i="shield"></i><em>01</em> Verify</button>
+    <button role="tab" aria-selected="false" aria-controls="p-teach" id="t-teach" tabindex="-1"><i data-i="cap"></i><em>02</em> Teach first</button>
+    <button role="tab" aria-selected="false" aria-controls="p-guard" id="t-guard" tabindex="-1"><i data-i="lock"></i><em>03</em> Input guard</button>
+    <button role="tab" aria-selected="false" aria-controls="p-retrieve" id="t-retrieve" tabindex="-1"><i data-i="search"></i><em>04</em> Retrieval</button>
   </div>
 
   <div class="panel" id="p-verify" role="tabpanel" aria-labelledby="t-verify">
@@ -129,6 +130,7 @@
         <label>Budget (₹) <input type="number" id="v-budget" value="600" min="0" max="100000"></label>
         <table class="tbl" id="v-table"><thead><tr><th>Item</th><th>Qty</th><th>₹ each</th><th>AI line total</th></tr></thead><tbody></tbody></table>
         <label>AI's claimed grand total (₹) <input type="number" id="v-claimed" value="360" min="0" max="1000000"></label>
+        <div class="badges" id="v-badges" aria-live="polite"></div>
       </div>
       <div class="out" id="v-out" aria-live="polite"></div>
     </div>
@@ -141,6 +143,7 @@
       <p class="q"><b>Why does a "receive money" QR code never need your UPI PIN?</b></p>
       <textarea id="q-input" rows="3" placeholder="Type your answer in your own words"></textarea>
       <div class="row"><button class="btn small" type="button" id="q-check">Check</button><button class="btn small ghost" type="button" id="q-hint">Need a hint?</button><button class="btn small ghost" type="button" id="q-reset">Reset</button></div>
+      <ol class="hint-steps" id="q-steps" aria-label="Hint levels"><li>Hint 1</li><li>Hint 2</li><li>Hint 3</li></ol>
       <div id="q-out" aria-live="polite"></div>
     </div>
   </div>
@@ -161,8 +164,9 @@
 </section>
 
 <section id="stack" class="sec">
-  <h2 class="sec-h"><small>05 / Stack</small>Tools I reach for<b>.</b></h2>
-  <div class="stack-grid" id="stack-grid"></div>
+  <h2 class="sec-h"><small><i data-i="layers"></i>05 / Stack</small>Tools I reach for<b>.</b></h2>
+  <div class="tabs slider" id="stack-tabs" role="group" aria-label="Filter tools"></div>
+  <div class="tiles" id="stack-grid"></div>
   <div class="how">
     <h3>How I work with AI</h3>
     <ol class="how-steps">
@@ -175,30 +179,32 @@
 </section>
 
 <section id="contact" class="sec">
-  <h2 class="sec-h"><small>06 / Contact</small>Let's build something<b>.</b></h2>
+  <h2 class="sec-h"><small><i data-i="mail"></i>06 / Contact</small>Let's build something<b>.</b></h2>
   <p class="sub">I'm happy to talk about AI engineering roles, voice agents, evaluations or a project that needs a careful backend.</p>
   <div class="cta">
-    <a class="btn" id="mail-link" href="#" hidden>Write to me</a>
-    <button class="btn ghost" type="button" id="copy-mail" hidden>Copy email</button>
-    <a class="btn ghost" href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener">LinkedIn</a>
-    <a class="btn ghost" href="https://github.com/TanuShree952838" rel="me noopener">GitHub</a>
+    <a class="btn" id="mail-link" href="#" hidden><i data-i="mail"></i>Write to me</a>
+    <button class="btn ghost" type="button" id="copy-mail" hidden><i data-i="copy"></i>Copy email</button>
+    <a class="btn ghost" href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener"><i data-i="linkedin"></i>LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/TanuShree952838" rel="me noopener"><i data-i="github"></i>GitHub</a>
   </div>
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </section>
 </main>
 
-<footer class="foot"><span>© 2026 Tanushree Sharma</span><a href="#top">Back to top ↑</a></footer>
+<footer class="foot"><span>© 2026 Tanushree Sharma</span><a href="#top">Back to top<i data-i="arrow-up"></i></a></footer>
 
 <!-- Chat widget -->
-<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat">Ask me ›_</button>
+<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat"><i data-i="terminal"></i>Ask me</button>
 <aside class="chat" id="chat" hidden aria-label="Ask my portfolio">
-  <div class="chat-head"><span>tanushree@portfolio ~</span><button type="button" id="chat-close" aria-label="Close chat">×</button></div>
+  <div class="chat-head"><span>tanushree@portfolio ~</span><button type="button" id="chat-close" aria-label="Close chat"><i data-i="x"></i></button></div>
   <div class="chat-log" id="chat-log" aria-live="polite"><p class="sys">Type <code>help</code> to see commands. This is a keyword search over my own notes, not an AI model, and nothing you type leaves your browser.</p></div>
   <form class="chat-form" id="chat-form" autocomplete="off"><label class="sr" for="chat-input">Your question</label><input id="chat-input" placeholder="e.g. projects, voice, steplio, contact" maxlength="200"><button class="btn small" type="submit">Send</button></form>
 </aside>
 
+<script src="assets/js/icons.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
