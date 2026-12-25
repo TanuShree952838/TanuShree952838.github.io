@@ -144,7 +144,17 @@
     row.appendChild(list); rowsEl.appendChild(row);
   });
   // orb: fibonacci sphere of words, rotated every frame
-  const N = skills.length, pts = skills.map((s, i) => { const y = 1 - (i + 0.5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.399963; s.v = [Math.cos(th) * r, y, Math.sin(th) * r]; return s; });
+  const ORB = ['Python', 'FastAPI', 'Django', 'REST APIs', 'LLM workflows', 'Gemini', 'Claude', 'RAG', 'MCP tools', 'Voice AI', 'Evals · Langfuse', 'TypeScript', 'React', 'Next.js', 'PostgreSQL', 'MySQL', 'Redis', 'AWS', 'Cloud Run', 'Docker', 'Git'];
+  const orbSkills = ORB.map((n) => skills.find((s) => s.name === n)).filter(Boolean);
+  const N = orbSkills.length, pts = orbSkills.map((s, i) => { const y = 1 - (i + 0.5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.399963; s.v = [Math.cos(th) * r, y, Math.sin(th) * r]; return s; });
+  // relax the points so wide labels keep apart: neighbours repel, horizontal gaps count double
+  for (let it = 0; it < 220; it++) {
+    pts.forEach((p, i) => {
+      let fx = 0, fy = 0, fz = 0;
+      pts.forEach((q, j) => { if (i === j) return; const dx = (p.v[0] - q.v[0]) * 0.55, dy = p.v[1] - q.v[1], dz = p.v[2] - q.v[2], d2 = dx * dx + dy * dy + dz * dz + 0.01; const k = 1 / (d2 * Math.sqrt(d2)); fx += (p.v[0] - q.v[0]) * k; fy += dy * k; fz += dz * k; });
+      let x = p.v[0] + fx * 0.004, y = p.v[1] + fy * 0.004, z = p.v[2] + fz * 0.004; const l = Math.hypot(x, y, z) || 1; p.v = [x / l, y / l, z / l];
+    });
+  }
   pts.forEach((s) => { const w = el('span', 'ow'); w.style.setProperty('--c', s.color); w.appendChild(s.file ? brand(s.file, s.color) : ic(s.icon)); w.appendChild(document.createTextNode(s.name)); orb.appendChild(w); s.node = w; });
   let ax = -0.25, ay = 0, vx = 0, vy = 0.004, drag = false, hover = false, lx = 0, ly = 0, focus = 'All', R = 150, visible = true;
   const reduceM = !!(window.UI && UI.reduce);
@@ -154,7 +164,7 @@
       let [x, y, z] = s.v; let t = x * cy + z * sy; z = -x * sy + z * cy; x = t; t = y * cx - z * sx; z = y * sx + z * cx; y = t;
       const d = (z + 1) / 2, on = focus === 'All' || s.cat === focus;
       s.node.style.transform = 'translate(-50%,-50%) translate3d(' + (x * R).toFixed(1) + 'px,' + (y * R * 0.96).toFixed(1) + 'px,0) scale(' + (0.62 + d * 0.5).toFixed(3) + ')';
-      s.node.style.opacity = (on ? 0.25 + d * 0.75 : 0.06 + d * 0.1).toFixed(2); s.node.style.zIndex = String(Math.round(d * 100));
+      s.node.style.opacity = (on ? 0.1 + Math.pow(d, 1.8) * 0.9 : 0.05 + d * 0.08).toFixed(2); s.node.style.zIndex = String(Math.round(d * 100));
       s.node.style.filter = on && d > 0.7 ? 'none' : (on ? '' : 'grayscale(1)');
     });
   }
