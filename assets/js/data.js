@@ -62,7 +62,7 @@ window.DATA = {
     ["Gemini", "googlegemini", "sparkles", "AI & LLMs", "#8E75B2", "AI", "Steplio lessons and answer judging"],
     ["Vertex AI", "googlecloud", "cloud", "AI & LLMs", "#4285F4", "AI", "Steplio runs Gemini through Vertex AI"],
     ["Claude", "claude", "bot", "AI & LLMs", "#D97757", "AI", "AI-assisted development and review"],
-    ["RAG", null, "search", "AI & LLMs", "#34d399", "AI", "RAAHI grounding; the Lab retrieval demo"],
+    ["RAG", null, "search", "AI & LLMs", "#34d399", "AI", "RAAHI grounding and this site's chat"],
     ["MCP tools", null, "plug", "AI & LLMs", "#60a5fa", "AI", "Tool registries for agents"],
     ["Voice AI", "elevenlabs", "mic", "AI & LLMs", "#f472b6", "AI", "UnleashX voice agents (ElevenLabs voices)"],
     ["Evals · Langfuse", null, "activity", "AI & LLMs", "#fbbf24", "AI", "LLM evaluation and tracing"],
