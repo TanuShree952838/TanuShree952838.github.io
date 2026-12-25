@@ -126,26 +126,59 @@
   $('reel-next').addEventListener('click', () => reel.scrollBy({ left: stepPx(), behavior: 'smooth' }));
   reel.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') reel.scrollBy({ left: stepPx(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') reel.scrollBy({ left: -stepPx(), behavior: 'smooth' }); });
 
-  // ---- stack: icon tiles with filter tabs ----
-  const grid = $('stack-grid'), stabs = $('stack-tabs');
-  const cats = [['All', 'grid'], ['AI & LLMs', 'cpu'], ['Backend', 'server'], ['Frontend', 'monitor'], ['Data & Cloud', 'cloud']];
-  const tiles = D.stack.map(([name, file, icon, cat, color, use]) => {
-    const t = el('div', 'tile'); t.tabIndex = 0; t.dataset.cat = cat; t.style.setProperty('--c', color);
-    t.setAttribute('aria-label', name + '. ' + use);
-    const g = el('span', 'glyph'); g.appendChild(file ? brand(file, color) : ic(icon)); if (!file) g.style.color = color;
-    t.appendChild(g); t.appendChild(el('b', '', name));
-    const tip = el('span', 'tip', use); tip.setAttribute('role', 'tooltip'); t.appendChild(tip);
-    grid.appendChild(t); return t;
+  // ---- stack: grouped rows + draggable 3D skill sphere ----
+  const rowsEl = $('stack-rows'), stabs = $('stack-tabs'), orb = $('orb');
+  const cats = [['All', 'grid'], ['AI & LLMs', 'cpu'], ['Backend', 'server'], ['Frontend', 'monitor'], ['Data & Cloud', 'cloud'], ['Tools', 'branch']];
+  const skills = D.stack.map(([name, file, icon, cat, color, tag, use]) => ({ name, file, icon, cat, color, tag, use }));
+  const rowEls = {};
+  cats.slice(1).forEach(([cat, icon]) => {
+    const row = el('div', 'srow'); rowEls[cat] = row;
+    const lab = el('div', 'slab'); lab.appendChild(ic(icon)); lab.appendChild(document.createTextNode(cat)); row.appendChild(lab);
+    const list = el('ul', 'schips');
+    skills.filter((s) => s.cat === cat).forEach((s) => {
+      const li = el('li', 'schip'); li.tabIndex = 0; li.style.setProperty('--c', s.color); li.dataset.use = s.use;
+      li.setAttribute('aria-label', s.name + ', ' + s.tag + '. ' + s.use);
+      li.appendChild(s.file ? brand(s.file, s.color) : ic(s.icon)); li.appendChild(document.createTextNode(s.name));
+      list.appendChild(li);
+    });
+    row.appendChild(list); rowsEl.appendChild(row);
   });
+  // orb: fibonacci sphere of words, rotated every frame
+  const N = skills.length, pts = skills.map((s, i) => { const y = 1 - (i + 0.5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.399963; s.v = [Math.cos(th) * r, y, Math.sin(th) * r]; return s; });
+  pts.forEach((s) => { const w = el('span', 'ow'); w.style.setProperty('--c', s.color); w.appendChild(s.file ? brand(s.file, s.color) : ic(s.icon)); w.appendChild(document.createTextNode(s.name)); orb.appendChild(w); s.node = w; });
+  let ax = -0.25, ay = 0, vx = 0, vy = 0.004, drag = false, hover = false, lx = 0, ly = 0, focus = 'All', R = 150, visible = true;
+  const reduceM = !!(window.UI && UI.reduce);
+  function paint() {
+    const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+    pts.forEach((s) => {
+      let [x, y, z] = s.v; let t = x * cy + z * sy; z = -x * sy + z * cy; x = t; t = y * cx - z * sx; z = y * sx + z * cx; y = t;
+      const d = (z + 1) / 2, on = focus === 'All' || s.cat === focus;
+      s.node.style.transform = 'translate(-50%,-50%) translate3d(' + (x * R).toFixed(1) + 'px,' + (y * R * 0.96).toFixed(1) + 'px,0) scale(' + (0.62 + d * 0.5).toFixed(3) + ')';
+      s.node.style.opacity = (on ? 0.25 + d * 0.75 : 0.06 + d * 0.1).toFixed(2); s.node.style.zIndex = String(Math.round(d * 100));
+      s.node.style.filter = on && d > 0.7 ? 'none' : (on ? '' : 'grayscale(1)');
+    });
+  }
+  function size() { R = Math.max(110, Math.min(200, orb.clientWidth / 2 - 46)); paint(); }
+  function frame() {
+    if (visible && !drag) { ay += vy; ax += vx; vx *= 0.95; if (Math.abs(vy) > 0.004 || reduceM) vy *= 0.97; if (!reduceM && !hover && Math.abs(vy) < 0.004) vy = 0.004; if (reduceM && Math.abs(vy) < 0.0003) vy = 0; ax = Math.max(-1.1, Math.min(1.1, ax)); paint(); }
+    requestAnimationFrame(frame);
+  }
+  orb.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; orb.setPointerCapture(e.pointerId); orb.classList.add('grab'); });
+  orb.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ay += dx * 0.008; ax = Math.max(-1.1, Math.min(1.1, ax - dy * 0.008)); vy = dx * 0.008; vx = -dy * 0.004; paint(); });
+  ['pointerup', 'pointercancel'].forEach((ev) => orb.addEventListener(ev, () => { drag = false; orb.classList.remove('grab'); }));
+  orb.addEventListener('pointerenter', () => { hover = true; vy = Math.sign(vy || 1) * Math.min(Math.abs(vy), 0.0015); });
+  orb.addEventListener('pointerleave', () => { hover = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0 }).observe(orb);
+  window.addEventListener('resize', size); size(); requestAnimationFrame(frame);
   cats.forEach(([label, icon], i) => {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0)); b.appendChild(ic(icon)); b.appendChild(document.createTextNode(label));
     b.addEventListener('click', () => {
       stabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      tiles.forEach((t, k) => { const show = label === 'All' || t.dataset.cat === label; t.classList.toggle('hide', !show); if (show) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; t.style.animationDelay = (k % 8) * 25 + 'ms'; } });
+      focus = label; Object.keys(rowEls).forEach((k) => rowEls[k].classList.toggle('dim', label !== 'All' && k !== label)); paint();
     });
     stabs.appendChild(b);
   });
-  window.UI && (UI.spot(tiles), UI.reveal(tiles, 30));
+  window.UI && UI.reveal(Object.values(rowEls), 70);
 
   // ---- lab tabs ----
   const tabs = Array.from($('tabs').querySelectorAll('[role=tab]'));

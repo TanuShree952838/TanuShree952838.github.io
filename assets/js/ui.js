@@ -74,11 +74,56 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) o.observe(s); });
   }
 
+  // ---- starfield backdrop (fixed canvas, parallax on scroll, static when reduced motion) ----
+  function stars() {
+    var cv = document.getElementById('stars'); if (!cv || !cv.getContext) return;
+    var cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), S = [], seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function resize() {
+      W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(160, W * H / 9000)); S = [];
+      for (var i = 0; i < n; i++) S.push({ x: rnd() * W, y: rnd() * H, r: rnd() * 1.3 + 0.3, z: rnd() * 0.5 + 0.1, p: rnd() * 6.28, s: rnd() * 1.4 + 0.4, c: rnd() });
+    }
+    function draw(t) {
+      cx.clearRect(0, 0, W, H); var sy = window.scrollY || 0, light = root.getAttribute('data-theme') === 'light';
+      if (light) return;
+      for (var i = 0; i < S.length; i++) {
+        var o = S[i], y = ((o.y - sy * o.z) % H + H) % H, a = reduce ? 0.55 : 0.35 + 0.45 * Math.sin(t / 1000 * o.s + o.p) * 0.5 + 0.2;
+        cx.globalAlpha = Math.max(0.08, Math.min(0.95, a)); cx.fillStyle = o.c > 0.8 ? '#7ef0d4' : (o.c > 0.55 ? '#9db4ff' : '#ffffff');
+        cx.beginPath(); cx.arc(o.x, y, o.r, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    var run = true; document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run && !reduce) requestAnimationFrame(loop); });
+    function loop(t) { if (!run) return; draw(t); requestAnimationFrame(loop); }
+    resize(); window.addEventListener('resize', function () { resize(); if (reduce) draw(0); });
+    new MutationObserver(function () { draw(0); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    if (reduce) { draw(0); window.addEventListener('scroll', function () { draw(0); }, { passive: true }); } else requestAnimationFrame(loop);
+  }
+
+  // ---- progress bar + side dot navigation with scroll percentage ----
+  function dotsNav() {
+    var bar = document.getElementById('progress'), nav = document.getElementById('dots'), pct = document.getElementById('pct');
+    var ids = ['top', 'about', 'experience', 'work', 'lab', 'stack', 'contact'], names = ['Home', 'About', 'Experience', 'Work', 'Lab', 'Stack', 'Contact'], els = [];
+    ids.forEach(function (id, i) {
+      var a = document.createElement('a'); a.href = id === 'top' ? '#main' : '#' + id; a.setAttribute('aria-label', names[i]); a.title = names[i];
+      nav.insertBefore(a, pct); els.push(a);
+    });
+    var secs = ids.map(function (id) { return id === 'top' ? document.querySelector('.hero') : document.getElementById(id); });
+    function upd() {
+      var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')'; pct.textContent = String(Math.round(p * 100)).padStart(2, '0') + '%';
+      var cur = 0; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+      els.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    }
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+
   window.UI = { reveal: reveal, spot: spot, slider: slider, reduce: reduce, init: function () {
     window.hydrateIcons && window.hydrateIcons();
     reveal(document.querySelectorAll('.sec-h, .prose, .flip, .stats li, .sim, .lab-intro, .tabs, .panel, .how, .contact-cta'));
-    spot(document.querySelectorAll('.panel, .stats li, .how, .sim'));
-    counters(); spy();
+    spot(document.querySelectorAll('.panel, .how, .sim'));
+    counters(); spy(); stars(); dotsNav();
     document.querySelectorAll('.slider').forEach(slider);
   } };
 })();

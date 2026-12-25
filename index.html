@@ -26,6 +26,9 @@
   </div>
 </header>
 
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Page sections"><span class="pct" id="pct" aria-hidden="true">00%</span></nav>
 <main id="main">
 <section class="hero">
   <div class="ambient" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
@@ -163,10 +166,16 @@
   </div>
 </section>
 
-<section id="stack" class="sec">
+<section id="stack" class="sec"><div class="ambient stack-amb" aria-hidden="true"><i class="glow g1"></i></div>
   <h2 class="sec-h"><small><i data-i="layers"></i>05 / Stack</small>Tools I reach for<b>.</b></h2>
-  <div class="tabs slider" id="stack-tabs" role="group" aria-label="Filter tools"></div>
-  <div class="tiles" id="stack-grid"></div>
+  <div class="tabs slider" id="stack-tabs" role="group" aria-label="Highlight a category"></div>
+  <div class="stack-wrap">
+    <div class="stack-rows" id="stack-rows"></div>
+    <div class="orb-box">
+      <div class="orb" id="orb" aria-hidden="true"><i class="ring"></i></div>
+      <p class="orb-hint">Drag to spin</p>
+    </div>
+  </div>
   <div class="how">
     <h3>How I work with AI</h3>
     <ol class="how-steps">
