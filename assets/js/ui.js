@@ -89,7 +89,7 @@
       if (light) return;
       for (var i = 0; i < S.length; i++) {
         var o = S[i], y = ((o.y - sy * o.z) % H + H) % H, a = reduce ? 0.55 : 0.35 + 0.45 * Math.sin(t / 1000 * o.s + o.p) * 0.5 + 0.2;
-        cx.globalAlpha = Math.max(0.08, Math.min(0.95, a)); cx.fillStyle = o.c > 0.8 ? '#7ef0d4' : (o.c > 0.55 ? '#9db4ff' : '#ffffff');
+        cx.globalAlpha = Math.max(0.05, Math.min(0.9, a)) * 0.7; cx.fillStyle = o.c > 0.8 ? '#7ef0d4' : (o.c > 0.55 ? '#9db4ff' : '#ffffff');
         cx.beginPath(); cx.arc(o.x, y, o.r, 0, 6.283); cx.fill();
       }
       cx.globalAlpha = 1;

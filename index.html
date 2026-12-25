@@ -18,11 +18,12 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Back to top">TS<span>.</span></a>
   <nav aria-label="Primary">
-    <a href="#about"><i data-i="user"></i>About</a><a href="#experience"><i data-i="briefcase"></i>Experience</a><a href="#work"><i data-i="grid"></i>Work</a><a href="#lab"><i data-i="flask"></i>Lab</a><a href="#stack"><i data-i="layers"></i>Stack</a><a href="#contact"><i data-i="mail"></i>Contact</a>
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
     <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme"><span id="theme-ico" aria-hidden="true"></span></button>
-    <a class="btn small" href="#contact"><i data-i="message"></i>Let's talk</a>
+    <button class="icon-btn" id="nav-term" type="button" data-open-chat aria-label="Open the terminal"><i data-i="terminal"></i></button>
+    <a class="btn small white" href="#contact">Let's talk<i data-i="arrow-down"></i></a>
   </div>
 </header>
 
@@ -31,37 +32,44 @@
 <nav class="dots" id="dots" aria-label="Page sections"><span class="pct" id="pct" aria-hidden="true">00%</span></nav>
 <main id="main">
 <section class="hero">
-  <div class="ambient" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i></div>
+  <div class="ambient" aria-hidden="true"><i class="glow g1"></i></div>
   <div class="hero-copy">
     <p class="badge"><i class="pulse"></i> Open to opportunities</p>
     <h1>Tanushree Sharma<b>.</b></h1>
     <p class="role">Specialist AI Engineer · Full-Stack · LLMs, Voice AI, RAG &amp; MCP</p>
     <p class="lead">I design, build and ship production AI systems: conversational voice agents, RAG pipelines, tool registries and the Python/FastAPI backends behind them, with a React or Next.js front end when the product needs one.</p>
     <div class="cta">
-      <a class="btn" href="#about">Get to know me<i data-i="arrow-right"></i></a>
-      <a class="btn ghost" id="resume-link" href="#" hidden><i data-i="download"></i>Résumé (PDF)</a>
+      <a class="btn" href="#about">Get to know me<i data-i="arrow-down"></i></a>
+      <a class="btn ghost" id="resume-link" href="#" hidden>Résumé<i data-i="arrow-up-right"></i></a>
     </div>
-    <ul class="social" aria-label="Profiles">
-      <li><a href="https://github.com/TanuShree952838" rel="me noopener"><i data-i="github"></i>GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener"><i data-i="linkedin"></i>LinkedIn</a></li>
-      <li><span><i data-i="pin"></i>Gurgaon, India</span></li>
-    </ul>
   </div>
   <div class="hero-viz" aria-label="Interactive layer diagram">
-    <div class="stage" id="stage" tabindex="0" role="img" aria-label="Three stacked layers: Product, AI, Backend. Drag to rotate.">
-      <div class="layer l3" data-name="Product"></div>
-      <div class="layer l2" data-name="AI"></div>
-      <div class="layer l1" data-name="Backend"></div>
+    <div class="viz" id="viz">
+      <span class="readout" aria-hidden="true"><i class="ticks"></i><b id="angle">035°</b></span>
+      <span class="plus p1" aria-hidden="true">+</span><span class="plus p2" aria-hidden="true">+</span><span class="plus p3" aria-hidden="true">+</span>
+      <div class="stage" id="stage" tabindex="0" role="img" aria-label="Three stacked layers: Product, AI, Backend. Drag to rotate.">
+        <canvas id="chip" aria-hidden="true"></canvas>
+        <span class="layer l3" data-name="Product" hidden></span><span class="layer l2" data-name="AI" hidden></span><span class="layer l1" data-name="Backend" hidden></span>
+      </div>
+      <div class="legend" id="legend" role="group" aria-label="Layers">
+        <button type="button" data-name="Product"><i class="dot"></i>Product</button>
+        <button type="button" data-name="AI"><i class="dot"></i>AI</button>
+        <button type="button" data-name="Backend"><i class="dot"></i>Backend</button>
+      </div>
     </div>
-    <div class="legend slider" role="group" aria-label="Layers">
-      <button type="button" data-name="Product"><i data-i="monitor"></i>Product</button>
-      <button type="button" data-name="AI"><i data-i="cpu"></i>AI</button>
-      <button type="button" data-name="Backend"><i data-i="server"></i>Backend</button>
-    </div>
-    <p class="hint"><b id="angle">035°</b> · Drag to rotate · Select a layer</p>
+    <p class="hint"><i data-i="rotate"></i>Drag to rotate <span>/</span> Select a layer</p>
     <p class="layer-note" id="layer-note" aria-live="polite">Select a layer to see what I build there.</p>
   </div>
-  <p class="scroll-cue" aria-hidden="true">Scroll to explore<i data-i="arrow-down"></i></p>
+  <div class="statusbar">
+    <ul class="social" aria-label="Profiles">
+      <li><a href="https://github.com/TanuShree952838" rel="me noopener" aria-label="GitHub"><i data-i="github"></i></a></li>
+      <li><a href="https://www.linkedin.com/in/tanushree--sharma/" rel="me noopener" aria-label="LinkedIn"><i data-i="linkedin"></i></a></li>
+      <li><a id="hero-mail" href="#" aria-label="Email" hidden><i data-i="mail"></i></a></li>
+    </ul>
+    <span class="sb-sep" aria-hidden="true"></span>
+    <span class="loc"><i data-i="globe"></i>Gurgaon, IN<span class="clock" id="clock" aria-hidden="true"></span></span>
+    <a class="scroll-cue" href="#about"><i data-i="arrow-down"></i>Scroll to explore</a>
+  </div>
 </section>
 
 <section id="about" class="sec">
@@ -93,17 +101,6 @@
 <section id="experience" class="sec">
   <h2 class="sec-h"><small><i data-i="briefcase"></i>02 / Experience</small>Where I've worked<b>.</b></h2>
   <ol class="timeline" id="timeline"></ol>
-  <div class="sim" id="sim">
-    <div class="sim-head">
-      <div><small><i data-i="activity"></i>Interactive</small><h3>How I design human-in-the-loop AI</h3></div>
-      <button class="btn ghost small" type="button" id="sim-toggle" aria-expanded="true">Collapse</button>
-    </div>
-    <div class="sim-body" id="sim-body">
-      <ol class="stepper" id="stepper"></ol>
-      <div class="step-card" id="step-card" aria-live="polite"></div>
-      <div class="row"><button class="btn small ghost" type="button" id="sim-prev">← Back</button><button class="btn small" type="button" id="sim-next">Next step →</button></div>
-    </div>
-  </div>
 </section>
 
 <section id="work" class="sec">
@@ -203,7 +200,7 @@
 <footer class="foot"><span>© 2026 Tanushree Sharma</span><a href="#top">Back to top<i data-i="arrow-up"></i></a></footer>
 
 <!-- Chat widget -->
-<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat"><i data-i="terminal"></i>Ask me</button>
+<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat"><i data-i="terminal"></i>Ask Tanu</button>
 <aside class="chat" id="chat" hidden aria-label="Ask my portfolio">
   <div class="chat-head"><span>tanushree@portfolio ~</span><button type="button" id="chat-close" aria-label="Close chat"><i data-i="x"></i></button></div>
   <div class="chat-log" id="chat-log" aria-live="polite"><p class="sys">Type <code>help</code> to see commands. This is a keyword search over my own notes, not an AI model, and nothing you type leaves your browser.</p></div>

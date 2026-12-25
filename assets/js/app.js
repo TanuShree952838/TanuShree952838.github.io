@@ -34,6 +34,7 @@
       try { await navigator.clipboard.writeText(email); toast('Email copied.'); } catch (_e) { toast('Copy failed. Select it from the "Write to me" button instead.'); }
     });
   }
+  if (email) { const hm = $('hero-mail'); if (hm) { hm.href = 'mailto:' + email; hm.hidden = false; } }
   const resume = typeof S.resume === 'string' && S.resume.trim() ? safeUrl(S.resume.trim()) : null;
   if (resume) { const r = $('resume-link'); r.href = resume; r.setAttribute('download', ''); r.hidden = false; }
 
@@ -59,6 +60,151 @@
   document.querySelectorAll('.legend button').forEach((b) => b.addEventListener('click', () => pickLayer(b.dataset.name)));
   setRot(35);
 
+  // ---- hero: canvas-rendered, rotatable exploded chip stack with leader lines ----
+  const viz = $('viz'), legendEl = $('legend');
+  (function chip() {
+    const cv = $('chip'), g = cv.getContext && cv.getContext('2d'); if (!g) return;
+    const reduceM = !!(window.UI && UI.reduce), EL = 0.56, sE = Math.sin(EL), cE = Math.cos(EL), K = 100;
+    const PL = [
+      { name: 'Backend', hw: 1.38, t: 0.32, y: 0.34, col: '#c084fc' },
+      { name: 'AI', hw: 1.28, t: 0.08, y: 1.5, col: '#38d8ff' },
+      { name: 'Product', hw: 1.22, t: 0.26, y: 2.75, col: '#2ee6a6' }
+    ];
+    let W = 0, H = 0, S = 100, cx = 0, cy = 0, dpr = 1, th = 0, c = 1, s = 0, narrow = false, dirty = true, vis = true, last = 0, sel = '';
+    let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const P = (x, y, z) => { const X = x * c - z * s, Z = x * s + z * c; return [cx + X * S, cy + (Z * sE - y * cE) * S]; };
+    // static detail data (local plate units, K per world unit)
+    const traces = Array.from({ length: 16 }, () => { const pts = []; let x = (rnd() - 0.5) * 200, z = (rnd() - 0.5) * 200; pts.push([x, z]); for (let k = 0; k < 3; k++) { if (k % 2) z += (rnd() - 0.5) * 90; else x += (rnd() - 0.5) * 90; pts.push([x, z]); } return pts; });
+    const nodes = Array.from({ length: 26 }, () => ({ x: (rnd() - 0.5) * 240, z: (rnd() - 0.5) * 240, p: rnd() * 6.28 }));
+    const edges = []; nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a.x - b.x, a.z - b.z) < 88) edges.push([i, j]); }));
+    const pulses = Array.from({ length: 9 }, () => ({ e: Math.floor(rnd() * edges.length), t: rnd(), v: 0.006 + rnd() * 0.008 }));
+    const parts = [[-70, -60, 56, 40], [30, -80, 40, 56], [-20, 30, 70, 46], [-90, 70, 44, 30], [70, 60, 36, 36]];
+
+    function size() {
+      const r = viz.getBoundingClientRect(); W = Math.max(280, r.width); H = Math.max(300, r.height); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      narrow = window.matchMedia('(max-width: 700px)').matches; const sw = narrow ? W : W - 140;
+      S = Math.min(128, H / 5.0, sw / 3.9); cx = sw / 2; cy = H / 2 + S * 0.85; place(); dirty = true;
+    }
+    // callout buttons sit at the height of their plate's centre
+    function place() {
+      PL.forEach((pl) => { const B = legendEl.querySelector('button[data-name="' + pl.name + '"]'); if (!B) return; if (narrow) { B.style.top = ''; return; }
+        c = Math.cos(0); s = 0; const yy = P(0, pl.y, 0)[1], bh = B.offsetHeight || 34; B.style.top = Math.max(0, Math.min(H - bh, yy - bh / 2)) + 'px'; });
+    }
+    const quad = (a, b, d, e) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(d[0], d[1]); g.lineTo(e[0], e[1]); g.closePath(); };
+    function xf(y) { const o = P(0, y, 0); g.transform((S * c) / K, (S * s * sE) / K, (-S * s) / K, (S * c * sE) / K, o[0], o[1]); }
+    function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function glowStroke(col, lw) { g.strokeStyle = col; g.globalAlpha = 0.16; g.lineWidth = lw * 7; g.stroke(); g.globalAlpha = 0.3; g.lineWidth = lw * 3; g.stroke(); g.globalAlpha = 0.95; g.lineWidth = lw; g.stroke(); g.globalAlpha = 1; }
+
+    function sides(pl, kind) {
+      const hw = pl.hw, y1 = pl.y, y0 = pl.y - pl.t, co = [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]], nm = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+      for (let e = 0; e < 4; e++) {
+        const [nx, nz] = nm[e]; if (nx * s + nz * c <= 0.02) continue;
+        const A = co[e], B = co[(e + 1) % 4], a1 = P(A[0], y1, A[1]), b1 = P(B[0], y1, B[1]), b0 = P(B[0], y0, B[1]), a0 = P(A[0], y0, A[1]);
+        const lit = 0.55 + 0.45 * (-(nx * c - nz * s)), gr = g.createLinearGradient(0, a1[1], 0, a0[1]);
+        if (kind === 'metal') { gr.addColorStop(0, 'rgb(' + (205 * lit | 0) + ',' + (214 * lit | 0) + ',' + (226 * lit | 0) + ')'); gr.addColorStop(0.5, 'rgb(' + (96 * lit | 0) + ',' + (106 * lit | 0) + ',' + (120 * lit | 0) + ')'); gr.addColorStop(1, 'rgb(' + (34 * lit | 0) + ',' + (40 * lit | 0) + ',' + (50 * lit | 0) + ')'); }
+        else if (kind === 'glass') { gr.addColorStop(0, 'rgba(160,245,255,' + (0.9 * lit) + ')'); gr.addColorStop(1, 'rgba(56,216,255,.5)'); }
+        else { gr.addColorStop(0, 'rgb(' + (120 * lit | 0) + ',' + (84 * lit | 0) + ',' + (170 * lit | 0) + ')'); gr.addColorStop(1, 'rgb(' + (22 * lit | 0) + ',' + (16 * lit | 0) + ',' + (36 * lit | 0) + ')'); }
+        quad(a1, b1, b0, a0); g.fillStyle = gr; g.fill(); g.lineWidth = 1; g.strokeStyle = kind === 'glass' ? 'rgba(170,245,255,.9)' : 'rgba(255,255,255,.18)'; g.stroke();
+        if (kind !== 'glass') { // pin teeth along the lower part of the side
+          const n = kind === 'pcb' ? 26 : 34;
+          for (let k = 0; k < n; k++) { const f = (k + 0.5) / n, x = A[0] + (B[0] - A[0]) * f, z = A[1] + (B[1] - A[1]) * f, p1 = P(x, y0 + pl.t * 0.62, z), p0 = P(x, y0 + pl.t * 0.1, z);
+            g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p0[0], p0[1]); g.strokeStyle = kind === 'pcb' ? 'rgba(244,196,92,.85)' : 'rgba(46,230,166,.55)'; g.lineWidth = kind === 'pcb' ? 2 : 1.2; g.stroke(); }
+        }
+      }
+    }
+    function topBackend(pl, on) {
+      g.save(); xf(pl.y); const h = pl.hw * K;
+      let gr = g.createLinearGradient(-h, -h, h, h); gr.addColorStop(0, '#32264c'); gr.addColorStop(1, '#0a0812'); rr(-h, -h, 2 * h, 2 * h, 10); g.fillStyle = gr; g.fill();
+      rr(-h + 10, -h + 10, 2 * h - 20, 2 * h - 20, 6); g.strokeStyle = 'rgba(192,132,252,.35)'; g.lineWidth = 1; g.stroke();
+      g.fillStyle = 'rgba(206,140,255,.8)'; for (let x = -h + 24; x < h - 20; x += 13) for (let z = -h + 24; z < h - 20; z += 13) { g.beginPath(); g.arc(x, z, 1.5, 0, 6.283); g.fill(); }
+      parts.forEach(([x, z, w, d]) => { rr(x, z, w, d, 4); g.fillStyle = '#0a0812'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.stroke(); g.strokeStyle = 'rgba(255,90,200,.55)'; g.beginPath(); g.moveTo(x + 5, z + d / 2); g.lineTo(x + w - 5, z + d / 2); g.stroke(); });
+      g.strokeStyle = 'rgba(255,80,200,.3)'; traces.slice(0, 8).forEach((t) => { g.beginPath(); t.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); });
+      rr(-h, -h, 2 * h, 2 * h, 10); glowStroke(pl.col, on ? 3 : 1.6); g.restore();
+    }
+    function topGlass(pl, on, t) {
+      g.save(); xf(pl.y); const h = pl.hw * K;
+      let gr = g.createLinearGradient(-h, -h, h, h); gr.addColorStop(0, 'rgba(90,225,255,.42)'); gr.addColorStop(0.55, 'rgba(60,150,255,.2)'); gr.addColorStop(1, 'rgba(60,110,255,.3)'); rr(-h, -h, 2 * h, 2 * h, 8); g.fillStyle = gr; g.fill();
+      g.save(); rr(-h, -h, 2 * h, 2 * h, 8); g.clip();
+      g.strokeStyle = 'rgba(130,235,255,.12)'; g.lineWidth = 1; for (let k = -h; k < h; k += 22) { g.beginPath(); g.moveTo(k, -h); g.lineTo(k, h); g.moveTo(-h, k); g.lineTo(h, k); g.stroke(); }
+      edges.forEach(([i, j]) => { g.beginPath(); g.moveTo(nodes[i].x, nodes[i].z); g.lineTo(nodes[j].x, nodes[j].z); g.strokeStyle = 'rgba(120,230,255,.6)'; g.lineWidth = 1; g.stroke(); });
+      pulses.forEach((p) => { const [i, j] = edges[p.e], x = nodes[i].x + (nodes[j].x - nodes[i].x) * p.t, z = nodes[i].z + (nodes[j].z - nodes[i].z) * p.t, rg = g.createRadialGradient(x, z, 0, x, z, 13); rg.addColorStop(0, 'rgba(255,255,255,.98)'); rg.addColorStop(1, 'rgba(56,216,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(x, z, 13, 0, 6.283); g.fill(); });
+      nodes.forEach((n) => { const r = 3.2 + 1.5 * Math.sin(t / 650 + n.p), rg = g.createRadialGradient(n.x, n.z, 0, n.x, n.z, r * 3.2); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.35, 'rgba(120,235,255,.9)'); rg.addColorStop(1, 'rgba(56,216,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(n.x, n.z, r * 3.2, 0, 6.283); g.fill(); });
+      g.restore(); rr(-h, -h, 2 * h, 2 * h, 8); glowStroke(pl.col, on ? 3.2 : 2); g.restore();
+    }
+    function topProduct(pl, on) {
+      g.save(); xf(pl.y); const h = pl.hw * K;
+      let gr = g.createLinearGradient(-h, -h, h, h); gr.addColorStop(0, '#9aa4b2'); gr.addColorStop(0.4, '#4a5260'); gr.addColorStop(1, '#171c24'); rr(-h, -h, 2 * h, 2 * h, 9); g.fillStyle = gr; g.fill();
+      rr(-h + 7, -h + 7, 2 * h - 14, 2 * h - 14, 6); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.4; g.stroke(); rr(-h + 10, -h + 10, 2 * h - 20, 2 * h - 20, 5); g.strokeStyle = 'rgba(0,0,0,.55)'; g.stroke();
+      g.lineWidth = 1; traces.forEach((t, k) => { g.beginPath(); t.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.strokeStyle = k % 3 ? 'rgba(255,255,255,.13)' : 'rgba(46,230,166,.35)'; g.stroke(); const e = t[t.length - 1]; g.beginPath(); g.arc(e[0], e[1], 2.2, 0, 6.283); g.fillStyle = 'rgba(46,230,166,.6)'; g.fill(); });
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const x = a * (h - 20), z = b * (h - 20), rg = g.createRadialGradient(x - 1.5, z - 1.5, 0, x, z, 6); rg.addColorStop(0, '#d5dbe4'); rg.addColorStop(1, '#222831'); g.beginPath(); g.arc(x, z, 6, 0, 6.283); g.fillStyle = rg; g.fill(); g.strokeStyle = 'rgba(0,0,0,.6)'; g.stroke(); });
+      const q = 64; gr = g.createLinearGradient(-q, -q, q, q); gr.addColorStop(0, '#8b94a1'); gr.addColorStop(0.5, '#3a414c'); gr.addColorStop(1, '#171b22'); rr(-q, -q, 2 * q, 2 * q, 8); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1.5; g.stroke(); rr(-q + 7, -q + 7, 2 * q - 14, 2 * q - 14, 5); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1; g.stroke();
+      g.font = '800 62px -apple-system,system-ui,Inter,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('TS', -1.5, -1.5); g.fillStyle = '#0c1016'; g.fillText('TS', 1.5, 2); g.fillStyle = '#5d6673'; g.fillText('TS', 0, 0.5);
+      g.beginPath(); g.moveTo(-h + 2, -h + 8); g.lineTo(-h + 2, h - 8); glowStroke('#2ee6a6', on ? 3 : 2);
+      rr(-h, -h, 2 * h, 2 * h, 9); g.strokeStyle = on ? '#2ee6a6' : 'rgba(255,255,255,.28)'; g.lineWidth = on ? 3 : 1.2; g.stroke(); g.restore();
+    }
+    function beams(y0, y1, hw, col) {
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const A = P(a * hw * 0.86, y0, b * hw * 0.86), B = P(a * hw * 0.86, y1, b * hw * 0.86);
+        g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.strokeStyle = col; g.globalAlpha = 0.14; g.lineWidth = 7; g.stroke(); g.globalAlpha = 0.9; g.lineWidth = 1.2; g.stroke(); g.globalAlpha = 1; });
+      const m = P(0, (y0 + y1) / 2, 0), rg = g.createRadialGradient(m[0], m[1], 0, m[0], m[1], S * 1.1); rg.addColorStop(0, col.replace('1)', '.22)')); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(m[0] - S * 1.2, m[1] - S * 1.2, S * 2.4, S * 2.4);
+    }
+    function ring(r, y, col, lw, dash, off) { g.beginPath(); for (let k = 0; k <= 120; k++) { const a = (k / 120) * 6.283, p = P(r * Math.cos(a), y, r * Math.sin(a)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.setLineDash(dash || []); g.lineDashOffset = off || 0; g.strokeStyle = col; g.lineWidth = lw; g.stroke(); g.setLineDash([]); }
+    function arc(r, y, a0, a1, col, lw) { g.beginPath(); for (let k = 0; k <= 40; k++) { const a = a0 + (a1 - a0) * (k / 40), p = P(r * Math.cos(a), y, r * Math.sin(a)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.stroke(); g.lineCap = 'butt'; }
+
+    function draw(t) {
+      th = (rot * Math.PI) / 180; c = Math.cos(th); s = Math.sin(th);
+      const on = (legendEl.querySelector('button.on') || {}).dataset; sel = on ? on.name : '';
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      // ground: glow + orbit rings
+      const gc = P(0, -0.1, 0), gg = g.createRadialGradient(gc[0], gc[1], 0, gc[0], gc[1], S * 2.6); gg.addColorStop(0, 'rgba(46,160,255,.20)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gg; g.fillRect(0, 0, W, H);
+      ring(2.2, -0.12, 'rgba(56,216,255,.34)', 1); ring(2.62, -0.12, 'rgba(46,230,166,.30)', 1, [3, 7], -t / 40); ring(3.05, -0.12, 'rgba(56,216,255,.14)', 1);
+      for (let k = 0; k < 90; k++) { const a = (k / 90) * 6.283, p0 = P(2.36 * Math.cos(a), -0.12, 2.36 * Math.sin(a)), p1 = P((k % 5 ? 2.42 : 2.5) * Math.cos(a), -0.12, (k % 5 ? 2.42 : 2.5) * Math.sin(a)); g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.strokeStyle = 'rgba(120,230,255,.4)'; g.lineWidth = 1; g.stroke(); }
+      arc(2.2, -0.12, 2.5 + th * 0.2, 3.7 + th * 0.2, 'rgba(56,216,255,.9)', 2.4); arc(2.62, -0.12, 0.2, 0.9, 'rgba(46,230,166,.8)', 2);
+      // plates, bottom to top
+      const [b, m, p] = PL;
+      sides(b, 'pcb'); topBackend(b, sel === 'Backend');
+      beams(b.y, m.y - m.t, 1.15, 'rgba(150,200,255,1)');
+      sides(m, 'glass'); topGlass(m, sel === 'AI', t);
+      beams(m.y, p.y - p.t, 1.1, 'rgba(120,240,230,1)');
+      sides(p, 'metal'); topProduct(p, sel === 'Product');
+      // leader lines (desktop only)
+      if (!narrow) PL.forEach((pl) => { const B = legendEl.querySelector('button[data-name="' + pl.name + '"]'); if (!B) return;
+        let sx = -1e9, sy = 0; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, bb]) => { const q = P(a * pl.hw, pl.y, bb * pl.hw); if (q[0] > sx) { sx = q[0]; sy = q[1]; } });
+        const mc = P(0, pl.y, 0); sx = sx + (mc[0] - sx) * 0.12; sy = sy + (mc[1] - sy) * 0.12;
+        const ex = B.offsetLeft - 5, ey = B.offsetTop + B.offsetHeight / 2, mx = Math.max(sx + 18, ex - 46);
+        g.beginPath(); g.moveTo(sx, sy); g.lineTo(mx, sy); g.lineTo(mx + 24, ey); g.lineTo(ex, ey); g.strokeStyle = pl.col; g.globalAlpha = sel === pl.name ? 1 : 0.55; g.lineWidth = sel === pl.name ? 1.6 : 1; g.stroke();
+        g.beginPath(); g.arc(sx, sy, 3, 0, 6.283); g.fillStyle = pl.col; g.fill(); g.globalAlpha = 1; });
+    }
+    function loop(t) {
+      requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+      if (!vis || document.hidden) return;
+      if (!reduceM) { if (!dragging && t - lastDragAt > 2200) setRot(rot + 6 * dt); pulses.forEach((q) => { q.t += q.v; if (q.t >= 1) { q.t = 0; q.e = Math.floor(rnd() * edges.length); } }); dirty = true; }
+      if (dirty) { draw(t); dirty = false; }
+    }
+    let lastDragAt = -1e9; stage.addEventListener('pointermove', () => { if (dragging) { lastDragAt = performance.now(); dirty = true; } }); stage.addEventListener('pointerup', () => { lastDragAt = performance.now(); });
+    stage.addEventListener('keydown', () => { dirty = true; lastDragAt = performance.now(); });
+    // click a plate to select it
+    stage.addEventListener('click', (e) => {
+      if (moved > 6) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      for (let i = PL.length - 1; i >= 0; i--) { const pl = PL[i], q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => P(a * pl.hw, pl.y, b * pl.hw)); let ins = false;
+        for (let k = 0, j = 3; k < 4; j = k++) if ((q[k][1] > py) !== (q[j][1] > py) && px < ((q[j][0] - q[k][0]) * (py - q[k][1])) / (q[j][1] - q[k][1]) + q[k][0]) ins = !ins;
+        if (ins) { pickLayer(pl.name); dirty = true; return; } }
+    });
+    legendEl.addEventListener('click', () => { dirty = true; });
+    window.addEventListener('resize', size); if ('ResizeObserver' in window) new ResizeObserver(size).observe(viz);
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { vis = en[0].isIntersecting; dirty = true; }).observe(cv);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { size(); });
+    size(); requestAnimationFrame(loop);
+  })();
+
+  // ---- hero status bar: IST clock ----
+  (function clock() {
+    const c = $('clock'); if (!c) return;
+    const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { c.textContent = f.format(new Date()) + ' IST'; };
+    tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  })();
+
   // ---- about: flip card ----
   const flip = $('flip'), flipBtn = flip.querySelector('button');
   flipBtn.addEventListener('click', () => { const on = flip.classList.toggle('on'); flipBtn.setAttribute('aria-pressed', String(on)); });
@@ -79,29 +225,6 @@
     tl.appendChild(li);
   });
   window.UI && UI.reveal(tl.children, 70);
-
-  // ---- experience: human-in-the-loop stepper ----
-  let step = 0; const stepper = $('stepper'), card = $('step-card');
-  function renderSim() {
-    stepper.textContent = '';
-    D.sim.forEach((s, i) => {
-      const li = el('li'), b = el('button', i < step ? 'done' : '', (i + 1) + '. ' + s.t);
-      b.type = 'button'; if (i === step) b.setAttribute('aria-current', 'step');
-      b.addEventListener('click', () => { step = i; renderSim(); });
-      li.appendChild(b); stepper.appendChild(li);
-    });
-    const s = D.sim[step]; card.textContent = '';
-    card.appendChild(el('b', '', s.t)); card.appendChild(el('p', '', s.d));
-    if (s.gate) card.appendChild(el('span', 'gate', 'Human gate: nothing irreversible happens without approval'));
-    $('sim-prev').disabled = step === 0; $('sim-next').textContent = step === D.sim.length - 1 ? 'Restart' : 'Next step →';
-  }
-  $('sim-prev').addEventListener('click', () => { if (step > 0) { step--; renderSim(); } });
-  $('sim-next').addEventListener('click', () => { step = step === D.sim.length - 1 ? 0 : step + 1; renderSim(); });
-  $('sim-toggle').addEventListener('click', (e) => {
-    const body = $('sim-body'), open = body.hidden;
-    body.hidden = !open; e.currentTarget.textContent = open ? 'Collapse' : 'Explore'; e.currentTarget.setAttribute('aria-expanded', String(open));
-  });
-  renderSim();
 
   // ---- projects reel ----
   const reel = $('reel');
