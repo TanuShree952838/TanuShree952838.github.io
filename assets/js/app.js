@@ -371,7 +371,7 @@
     if (l === 'help') { say('sys', 'Commands: help, projects, contact, clear. Or ask anything: "voice agents", "how do you verify budgets", "steplio security".'); return; }
     if (l === 'clear') { log.textContent = ''; return; }
     if (l === 'projects') { say('sys', D.projects.map((p) => p.n + ' ' + p.title).join(' · ')); return; }
-    if (l === 'contact') { say('sys', email ? 'Email: ' + email + ' · LinkedIn: linkedin.com/in/tanushree--sharma · GitHub: github.com/TanuShree952838' : 'LinkedIn: linkedin.com/in/tanushree--sharma · GitHub: github.com/TanuShree952838'); return; }
+    if (l === 'contact') { say('sys', email ? 'Email: ' + email + ' · LinkedIn: linkedin.com/in/tanushree--sharma · GitHub: github.com/TanuShree952838 · Commudle: commudle.com/users/Tanushree' : 'LinkedIn: linkedin.com/in/tanushree--sharma · GitHub: github.com/TanuShree952838 · Commudle: commudle.com/users/Tanushree'); return; }
     const r = search(q);
     if (!r.length) say('sys', 'I have no note on that. Try: voice, budget, security, cloud, agents, evaluation.');
     else say('', r[0].d.text, r[0].d.src);
