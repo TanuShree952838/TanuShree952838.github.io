@@ -493,3 +493,8 @@ mark.inj{background:rgba(248,113,113,.28);color:inherit;border-bottom:2px solid 
 .card .st{display:none}
 /* v9b: align AI boxes across cards */
 .card p{flex:none;min-height:6.6em}.aibox{flex:1}
+:root[data-theme=light] .aibox-h{color:color-mix(in srgb,var(--ac) 62%,#111)}
+:root[data-theme=light] .aib{color:color-mix(in srgb,var(--ac) 70%,#111)}
+:root[data-theme=light] .aibox li{opacity:1;color:#2a3140}
+:root[data-theme=light] .sc{background:#fff;color:#4b5565}
+.aibox{flex:none}
