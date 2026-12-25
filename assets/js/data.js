@@ -47,13 +47,16 @@ window.DATA = {
       stack: "LLM agents · Jira · Gmail", href: "https://github.com/TanuShree952838/support-agent" },
     { n: "06", tag: "Mobile · Finance", title: "Personal Finance AI Assistant", icon: "phone", accent: "#fbbf24", metric: "SwiftUI + FastAPI", mono: "F",
       desc: "SwiftUI app with a FastAPI back end: verified sign-in, portfolio and debts APIs, Gemini advice, AI news briefings and push notifications on Cloud Run.",
-      stack: "SwiftUI · FastAPI · Firebase · Gemini · Cloud Run" }
+      stack: "SwiftUI · FastAPI · Firebase · Gemini · Cloud Run" },
+    { n: "07", tag: "E-commerce · Django", title: "Eshop", icon: "cart", accent: "#f472b6", metric: "Cart to order", mono: "E",
+      desc: "A Django e-commerce website: browse the product catalogue, fill a shopping cart, then send it through an order-confirmation step.",
+      stack: "Python · Django", href: "https://github.com/TanuShree952838/Eshop" }
   ],
   stack: [
     // [name, brand svg (assets/img/brands) or null, fallback icon, category, brand colour, level tag, where I use it]
     ["Python", "python", "code", "Backend", "#3776AB", "Core", "FRSLabs, UnleashX, Steplio and most of my back ends"],
     ["FastAPI", "fastapi", "zap", "Backend", "#009688", "Core", "UnleashX gateways, FRSLabs APIs, Steplio"],
-    ["Django", "django", "server", "Backend", "#44B78B", "Production", "Careers360 web apps and REST APIs"],
+    ["Django", "django", "server", "Backend", "#44B78B", "Production", "Careers360 web apps and REST APIs; the Eshop project"],
     ["REST APIs", null, "link", "Backend", "#7c9cff", "Core", "SabPaisa API refactoring; every service I build"],
     ["LLM workflows", null, "cpu", "AI & LLMs", "#a78bfa", "AI", "Steplio, CookFlow, Support Agent"],
     ["Gemini", "googlegemini", "sparkles", "AI & LLMs", "#8E75B2", "AI", "Steplio lessons and answer judging"],
