@@ -263,13 +263,11 @@
     const who = el('span', 'who'); who.appendChild(el('b', '', x.name)); if (x.rel) who.appendChild(el('span', '', x.rel)); f.appendChild(av); f.appendChild(who);
     const go = el('span', 'go'); go.appendChild(ic('arrow-up-right')); f.appendChild(go); c.appendChild(f); rg.appendChild(c);
   });
-  const rPrev = $('recs-prev'), rNext = $('recs-next'), rCount = $('recs-count');
+  const rPrev = $('recs-prev'), rNext = $('recs-next');
   const cardStep = () => { const c = rg.children[0], g = parseFloat(getComputedStyle(rg).columnGap) || 18; return c ? c.getBoundingClientRect().width + g : 300; };
-  const perView = () => Math.max(1, Math.round((rg.clientWidth + 18) / cardStep()));
   function recsState() {
-    const max = rg.scrollWidth - rg.clientWidth - 2, first = Math.min(D.recs.length - 1, Math.round(rg.scrollLeft / cardStep())), n = perView();
+    const max = rg.scrollWidth - rg.clientWidth - 2;
     rPrev.disabled = rg.scrollLeft <= 2; rNext.disabled = rg.scrollLeft >= max;
-    rCount.textContent = (first + 1) + '–' + Math.min(D.recs.length, first + n) + ' of ' + D.recs.length;
   }
   rPrev.addEventListener('click', () => rg.scrollBy({ left: -cardStep(), behavior: UI.reduce ? 'auto' : 'smooth' }));
   rNext.addEventListener('click', () => rg.scrollBy({ left: cardStep(), behavior: UI.reduce ? 'auto' : 'smooth' }));
